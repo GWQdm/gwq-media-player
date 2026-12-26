@@ -1,0 +1,23 @@
+name: publish-release
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - .github/workflows/release.yml
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Fetch installers
+        run: |
+          mkdir -p out
+          curl -fL --retry 3 -o out/gwq-media-player_1.0.0_amd64.deb "https://aka.doubaocdn.com/s/ZNdFGFlsXs"
+          curl -fL --retry 3 -o out/gwq-media-player-1.0.0-1.x86_64.rpm "https://aka.doubaocdn.com/s/wjytESPCkk"
+          ls -la out
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create v1.0.0 --title "GWQ Media Player 1.0.0" --notes "首个正式版本。支持音频、视频、图片三类本地媒体；曲目表、影片网格、照片画廊三套独立布局；可多层嵌套的自定义分类；NCM 解密导出；八种界面语言；启动时与每 30 分钟自动检查更新。" out/* || gh release upload v1.0.0 out/* --clobber
