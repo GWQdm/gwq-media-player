@@ -1,0 +1,46 @@
+name: publish-1.0.1
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/publish-101.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Fetch installers from mirror
+        run: |
+          mkdir -p out
+          curl -sSL --retry 6 -A "Mozilla/5.0" -o "out/GWQ.Media.Player_1.0.1_x64-setup.exe" "https://aka.doubaocdn.com/s/yc6g2pgUwT"
+          curl -sSL --retry 6 -A "Mozilla/5.0" -o "out/gwq-media-player_1.0.1_amd64.deb" "https://aka.doubaocdn.com/s/5BIchMhij2"
+          curl -sSL --retry 6 -A "Mozilla/5.0" -o "out/gwq-media-player-1.0.1-1.x86_64.rpm" "https://aka.doubaocdn.com/s/VlJgWihfp6"
+          curl -sSL --retry 6 -A "Mozilla/5.0" -o "out/GWQ.Media.Player_1.0.1_amd64.AppImage" "https://aka.doubaocdn.com/s/dVCm5VsGte"
+          ls -l out
+          sha256sum out/*
+
+      - name: Publish to release v1.0.1
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v1.0.1
+          name: GWQ Media Player 1.0.1
+          body: |
+            GWQ Media Player 1.0.1
+
+            新增「默认播放器」支持：
+            - 应用会出现在系统默认应用列表里（Windows 注册表 Capabilities + ProgID，Linux desktop + xdg-mime）
+            - 启动时若不是默认播放器会提示一次，可选 设为默认 / 稍后提醒 / 不再提醒
+            - 双击音频、视频、图片文件可直接用本应用打开并开始播放
+            - 设置 · 通用 新增「默认播放器」入口
+            - 八种界面语言文案同步
+
+            Windows x64: GWQ.Media.Player_1.0.1_x64-setup.exe (NSIS, 桌面快捷方式 + 任务栏 + 开始菜单)
+            Linux x64: .deb / .rpm / .AppImage
+            Website: https://gwqdm.github.io/
+          overwrite_files: true
+          fail_on_unmatched_files: true
+          files: out/*

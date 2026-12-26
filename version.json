@@ -1,1 +1,1 @@
-{"version":"1.0.0","published":"2026-12-26","notes":"首个正式版本","windows":"GWQ.Media.Player_1.0.0_x64-setup.exe","deb":"gwq-media-player_1.0.0_amd64.deb","rpm":"gwq-media-player-1.0.0-1.x86_64.rpm","appimage":"GWQ.Media.Player_1.0.0_amd64.AppImage"}
+{"version":"1.0.1","published":"2026-12-26","notes":"新增默认播放器支持，双击媒体文件可直接打开播放","windows":"GWQ.Media.Player_1.0.1_x64-setup.exe","deb":"gwq-media-player_1.0.1_amd64.deb","rpm":"gwq-media-player-1.0.1-1.x86_64.rpm","appimage":"GWQ.Media.Player_1.0.1_amd64.AppImage"}
