@@ -1,0 +1,29 @@
+name: attach-appimage
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/add-appimage.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  attach:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Fetch AppImage from mirror
+        run: |
+          mkdir -p out
+          curl -sSL --retry 5 -A "Mozilla/5.0" -o "out/GWQ.Media.Player_1.0.0_amd64.AppImage" "https://aka.doubaocdn.com/s/zZo0C5DBub"
+          ls -l out
+          sha256sum out/*
+
+      - name: Publish to release v1.0.0
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v1.0.0
+          overwrite_files: true
+          fail_on_unmatched_files: true
+          files: out/*
