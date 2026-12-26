@@ -1,0 +1,39 @@
+name: publish-all
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/publish-all.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Fetch all installers from mirror
+        run: |
+          mkdir -p out
+          curl -sSL --retry 6 -A "Mozilla/5.0" -o "out/GWQ.Media.Player_1.0.0_x64-setup.exe" "https://aka.doubaocdn.com/s/Lgwxg9D54P"
+          curl -sSL --retry 6 -A "Mozilla/5.0" -o "out/gwq-media-player_1.0.0_amd64.deb" "https://aka.doubaocdn.com/s/4LzAChqtaY"
+          curl -sSL --retry 6 -A "Mozilla/5.0" -o "out/gwq-media-player-1.0.0-1.x86_64.rpm" "https://aka.doubaocdn.com/s/0jqGodc0V2"
+          curl -sSL --retry 6 -A "Mozilla/5.0" -o "out/GWQ.Media.Player_1.0.0_amd64.AppImage" "https://aka.doubaocdn.com/s/yWUbpNCgRm"
+          ls -l out
+          sha256sum out/*
+
+      - name: Publish to release v1.0.0
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v1.0.0
+          name: GWQ Media Player 1.0.0
+          body: |
+            GWQ Media Player 1.0.0
+
+            Windows x64: GWQ.Media.Player_1.0.0_x64-setup.exe (NSIS, creates desktop + Start Menu shortcuts)
+            Linux x64: .deb / .rpm / .AppImage
+            Website: https://gwqdm.github.io/
+          overwrite_files: true
+          fail_on_unmatched_files: true
+          files: out/*
