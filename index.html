@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang='zh-CN'>
+<head>
+<meta charset='utf-8'>
+<meta name='viewport' content='width=device-width,initial-scale=1'>
+<title>GWQ Media Player — 本地音频、视频、图片播放器</title>
+<meta name='description' content='GWQ Media Player 是 GWQ工作室开发的桌面播放器，本地音频、视频、图片统一管理，兼容 FLAC、APE、MKV、HEIC 等格式，可导出 NCM 等加密音乐文件。'>
+<link rel='icon' href='assets/icon.svg' type='image/svg+xml'>
+<style>
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#0d0f13;color:#e6e9ee;font:15px/1.7 system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}img{display:block;max-width:100%}.w{width:min(1100px,calc(100% - 48px));margin:0 auto}
+header{position:sticky;top:0;z-index:9;background:rgba(13,15,19,.88);backdrop-filter:blur(14px);border-bottom:1px solid #232830}
+.nv{display:flex;align-items:center;gap:26px;height:62px}.bd{display:flex;align-items:center;gap:10px;font-weight:600}.bd img{width:26px;height:26px;border-radius:7px}
+.nv nav{display:flex;gap:23px;margin-left:6px}.nv nav a{color:#9aa2ae;font-size:14px}.nv nav a:hover{color:#e6e9ee}.sp{flex:1}
+.bt{display:inline-flex;align-items:center;gap:8px;height:38px;padding:0 16px;border-radius:9px;font-size:14px;font-weight:500;border:1px solid #232830;background:#15181d;cursor:pointer;transition:background .15s,border-color .15s}
+.bt:hover{background:#1b1f26;border-color:#2e343d}.bt.p{background:#3f96f5;border-color:#3f96f5;color:#fff}.bt.p:hover{background:#2f80d8;border-color:#2f80d8}.bt.s{height:32px;padding:0 12px;font-size:13px;border-radius:7px}
+.hero{padding:78px 0 30px;position:relative;overflow:hidden}.hero:before{content:'';position:absolute;top:-250px;left:50%;transform:translateX(-50%);width:880px;height:470px;border-radius:50%;background:radial-gradient(closest-side,rgba(63,150,245,.15),transparent 70%)}
+.hi{position:relative;max-width:730px}.tg{display:inline-flex;align-items:center;gap:7px;font-size:12.5px;color:#9aa2ae;border:1px solid #232830;background:rgba(21,24,29,.7);padding:5px 11px;border-radius:99px}
+.dt{width:6px;height:6px;border-radius:50%;background:#38c172}
+h1{font-size:clamp(31px,4.3vw,49px);line-height:1.18;letter-spacing:-.8px;margin:14px 0 0;font-weight:650}
+.ld{font-size:16.5px;color:#9aa2ae;margin:16px 0 0;max-width:610px}.ct{display:flex;gap:12px;margin-top:26px;flex-wrap:wrap}
+.mt{display:flex;gap:18px;flex-wrap:wrap;font-size:12.5px;color:#6b7380;margin-top:18px}
+.ov{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:46px}
+.oc{background:#15181d;border:1px solid #232830;border-radius:12px;padding:18px 20px;display:flex;align-items:center;gap:14px}
+.oc .ib{width:38px;height:38px;border-radius:10px;background:rgba(63,150,245,.12);color:#3f96f5;display:grid;place-items:center;flex:none}
+.oc b{display:block;font-size:20px;font-weight:600;line-height:1.2}.oc span{font-size:12.5px;color:#6b7380}
+section{padding:62px 0}.st{font-size:26px;font-weight:620;letter-spacing:-.4px;margin:0 0 8px}.ss{color:#9aa2ae;font-size:14.5px;margin:0 0 26px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:16px}.cd{background:#15181d;border:1px solid #232830;border-radius:12px;padding:22px}
+.cd h3{font-size:15px;margin:14px 0 8px;font-weight:600}.cd p{margin:0;color:#9aa2ae;font-size:13.5px;line-height:1.75}
+.ic{width:34px;height:34px;border-radius:9px;background:rgba(63,150,245,.12);color:#3f96f5;display:grid;place-items:center}
+table{width:100%;border-collapse:collapse;font-size:13.5px}th,td{text-align:left;padding:11px 12px;border-bottom:1px solid #232830}
+th{color:#6b7380;font-weight:400;font-size:12.5px}td:first-child{color:#9aa2ae}
+.ch{display:inline-block;font-size:11.5px;padding:2px 7px;border-radius:5px;background:#1b1f26;color:#9aa2ae;margin:2px 3px 2px 0;font-family:ui-monospace,Menlo,monospace}
+.ch.e{color:#e8a13d;background:rgba(232,161,61,.1)}
+.dl{display:flex;align-items:center;gap:16px;background:#15181d;border:1px solid #232830;border-radius:12px;padding:20px 22px}
+.dl .nm{font-size:15px;font-weight:600}.dl .sb{font-size:12.5px;color:#6b7380;margin-top:3px}.dl .bt{margin-left:auto}
+.lg{display:grid;grid-template-columns:150px 1fr;gap:18px;padding:18px 0;border-bottom:1px solid #232830}.lg b{font-weight:600}.lg time{display:block;font-size:12.5px;color:#6b7380;font-weight:400}
+.lg ul{margin:6px 0 0;padding-left:18px;color:#9aa2ae;font-size:13.5px}.lg li{margin:3px 0}
+footer{border-top:1px solid #232830;padding:30px 0 44px}.ft{display:flex;gap:16px;align-items:center;flex-wrap:wrap;font-size:12.5px;color:#6b7380}.ft a:hover{color:#9aa2ae}
+@media(max-width:900px){.g2,.ov{grid-template-columns:1fr}.nv nav{display:none}.lg{grid-template-columns:1fr;gap:4px}.hero{padding-top:46px}}
+</style>
+</head>
+<body>
+<header><div class='w nv'><a class='bd' href='#top'><img src='assets/icon.svg' alt=''>GWQ Media Player</a><nav><a href='#feat'>功能</a><a href='#fmt'>格式</a><a href='#dl'>下载</a><a href='#log'>更新日志</a></nav><span class='sp'></span><a class='bt p s' href='#dl'>下载</a></div></header>
+<main id='top'>
+<section class='hero'><div class='w'><div class='hi'>
+<span class='tg'><i class='dt'></i> v<span id='ver'>1.0.0</span> · <span id='date'>2026-12-26</span></span>
+<h1>音乐、影片、照片，<br>都放在一个播放器里。</h1>
+<p class='ld'>面向桌面的本地媒体播放器。不做在线曲库，不传任何文件，不需要登录。把硬盘上的东西扫进来，按自己的方式分类、播放、收藏。</p>
+<div class='ct'><a class='bt p' href='#dl'><svg width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'><path d='M12 3.8v10.6M7.8 10.6 12 14.8l4.2-4.2'/><path d='M4.4 17.2v1.6a1.6 1.6 0 0 0 1.6 1.6h12a1.6 1.6 0 0 0 1.6-1.6v-1.6'/></svg>下载 Windows 版</a><a class='bt' href='#dl'>Linux 版</a></div>
+<div class='mt'><span>Windows 10 / 11 · x64</span><span>Ubuntu 22.04+ · Fedora 38+</span><span>安装包约 12 MB</span></div>
+</div>
+<div class='ov'>
+<div class='oc'><span class='ib'><svg width='19' height='19' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'><path d='M3.6 8.4h3.2L12 4.6v14.8L6.8 15.6H3.6z'/><path d='M16 9.2a3.9 3.9 0 0 1 0 5.6'/></svg></span><div><b>音频</b><span>曲目表 · 歌手 · 专辑 · 播放次数</span></div></div>
+<div class='oc'><span class='ib'><svg width='19' height='19' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'><rect x='3.2' y='5.4' width='17.6' height='13.2' rx='2.4'/><path d='M10.2 9.4l4.6 2.6-4.6 2.6z'/></svg></span><div><b>视频</b><span>16:9 缩略图 · 续播进度</span></div></div>
+<div class='oc'><span class='ib'><svg width='19' height='19' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'><rect x='3.6' y='4.6' width='16.8' height='14.8' rx='2.4'/><circle cx='8.6' cy='9.6' r='1.4'/><path d='M4.4 17.4l4.8-4.6 3.6 3.4 2.8-2.6 4 3.8'/></svg></span><div><b>图片</b><span>原始比例画廊 · 放大翻页</span></div></div>
+</div>
+</div></section>
+<section id='feat'><div class='w'><h2 class='st'>它做的事很单纯</h2><p class='ss'>不联网、不推荐、不打扰。整理和播放本地文件。</p>
+<div class='g2'>
+<div class='cd'><div class='ic'><svg width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'><path d='M3.2 7.6a2 2 0 0 1 2-2h3.5l1.9 2.2h6.2a2 2 0 0 1 2 2v7.6a2 2 0 0 1-2 2H5.2a2 2 0 0 1-2-2z'/></svg></div><h3>自己建的分类树</h3><p>左侧分类可以一直往下建子分类，像文件夹一样组织。分类只是应用里的索引，不会移动或重命名硬盘上的任何文件。</p></div>
+<div class='cd'><div class='ic'><svg width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'><rect x='3.6' y='4.4' width='16.8' height='15.2' rx='3'/><path d='M7.6 9.4h8.8M7.6 12.8h5.6'/></svg></div><h3>加密音乐格式</h3><p>内置 NCM（网易云）完整解密，可直接导出为 FLAC 或 MP3。KWM、QMC、MFLAC、KGM 等需要账号绑定设备密钥的格式只做识别并说明，不会生成损坏文件。</p></div>
+<div class='cd'><div class='ic'><svg width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'><circle cx='12' cy='12' r='8.6'/><path d='M12 7.4V12l3.2 2'/></svg></div><h3>记得你听到哪</h3><p>长音频和影片会记住上次的位置，下次从那儿继续。最近播放按今天、昨天、本周分开，三种媒体各有各的布局，互不雷同。</p></div>
+<div class='cd'><div class='ic'><svg width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'><path d='M20 11.4a8 8 0 0 1-13.9 5.4'/><path d='M4 12.6a8 8 0 0 1 13.9-5.4'/><path d='M17.9 3.6v3.6h-3.6M6.1 20.4v-3.6h3.6'/></svg></div><h3>检查更新，但不烦人</h3><p>启动时比对一次版本，之后每 30 分钟一次，也可以在设置里手动检查。版本一致就什么都不弹，只有真有新版本才提示。</p></div>
+</div>
+<div class='g2' style='margin-top:16px'>
+<div class='cd'><h3 style='margin-top:0'>八种界面语言</h3><p>简体中文、繁體中文、English、日本語、한국어、Deutsch、Français、Español。首次启动时选好，之后在设置里随时切换。</p></div>
+<div class='cd'><h3 style='margin-top:0'>数据都留在本机</h3><p>媒体索引保存在本地一个数据库文件里，播放时通过本机回环地址读取，没有任何请求发往外部服务器。</p></div>
+</div>
+</div></section>
+<section id='fmt'><div class='w'><h2 class='st'>格式支持</h2><p class='ss'>能不能直接播，取决于系统自带的解码能力；其余走内置处理。</p>
+<div class='cd' style='padding:6px 6px 0'><table><thead><tr><th style='width:150px'>类型</th><th>直接播放</th><th>需要先转换</th><th>加密容器</th></tr></thead><tbody>
+<tr><td>音频</td><td><span class='ch'>FLAC</span><span class='ch'>WAV</span><span class='ch'>MP3</span><span class='ch'>M4A</span><span class='ch'>AAC</span><span class='ch'>OGG</span><span class='ch'>OPUS</span></td><td><span class='ch'>APE</span><span class='ch'>WavPack</span><span class='ch'>AIFF</span></td><td><span class='ch e'>NCM</span><span class='ch e'>KWM</span><span class='ch e'>QMC</span><span class='ch e'>MFLAC</span><span class='ch e'>KGM</span></td></tr>
+<tr><td>视频</td><td><span class='ch'>MP4</span><span class='ch'>M4V</span><span class='ch'>MOV</span><span class='ch'>WEBM</span></td><td><span class='ch'>MKV</span><span class='ch'>AVI</span><span class='ch'>WMV</span><span class='ch'>FLV</span></td><td>—</td></tr>
+<tr><td>图片</td><td><span class='ch'>JPG</span><span class='ch'>PNG</span><span class='ch'>GIF</span><span class='ch'>WEBP</span><span class='ch'>BMP</span></td><td><span class='ch'>HEIC</span><span class='ch'>TIFF</span><span class='ch'>RAW</span></td><td>—</td></tr>
+</tbody></table></div>
+<p class='ss' style='margin:16px 0 0;font-size:13px'>加密音乐文件：NCM 可直接解密导出。KWM、QMC、MFLAC、KGM 等需要与账号绑定的设备密钥，本版本只做格式识别并给出说明，不会输出损坏的音频文件。</p>
+</div></section>
+<section id='dl'><div class='w'><h2 class='st'>下载</h2><p class='ss'>安装包由 GitHub Releases 分发，文件名带版本号。</p>
+<div class='g2'>
+<div class='dl'><div><div class='nm'>Windows 安装程序</div><div class='sb'>x64 · Windows 10 / 11 · NSIS</div></div><a class='bt p' id='dw' href='https://github.com/GWQdm/gwq-media-player/releases/latest'>下载 .exe</a></div>
+<div class='dl'><div><div class='nm'>Linux · Debian / Ubuntu</div><div class='sb'>x64 · .deb</div></div><a class='bt' id='dd' href='https://github.com/GWQdm/gwq-media-player/releases/latest'>下载 .deb</a></div>
+<div class='dl'><div><div class='nm'>Linux · Fedora / openSUSE</div><div class='sb'>x64 · .rpm</div></div><a class='bt' id='dr' href='https://github.com/GWQdm/gwq-media-player/releases/latest'>下载 .rpm</a></div>
+<div class='dl'><div><div class='nm'>Linux · 通用</div><div class='sb'>x64 · AppImage，免安装</div></div><a class='bt' id='da' href='https://github.com/GWQdm/gwq-media-player/releases/latest'>下载 .AppImage</a></div>
+</div>
+<p class='ss' style='margin:16px 0 0;font-size:12.5px'>安装时自动创建开始菜单项，向导里可勾选桌面快捷方式与任务栏固定。如果浏览器把 .exe 存成没有扩展名的文件，改回 <code>.exe</code> 再运行即可。</p>
+</div></section>
+<section id='log'><div class='w'><h2 class='st'>更新日志</h2>
+<div class='lg'><div><b>1.0.0</b><time>2026-12-26</time></div><div><ul><li>首个正式版本，支持音频、视频、图片三类本地媒体</li><li>曲目表、影片网格、照片画廊三套独立布局</li><li>可多层嵌套的自定义分类树</li><li>最近播放按时间分组，收藏与播放列表</li><li>NCM 解密导出，其余加密格式给出明确提示</li><li>八种界面语言，首次启动引导</li><li>启动时与每 30 分钟自动检查更新</li></ul></div></div>
+</div></section>
+</main>
+<footer><div class='w ft'><span>© 2026 GWQ工作室</span><span>·</span><a href='https://github.com/GWQdm/gwq-media-player'>GitHub</a><span class='sp'></span><span>本软件按现状提供，请自行备份重要文件。</span></div></footer>
+<script>
+(function(){var R='GWQdm/gwq-media-player',B='https://github.com/'+R+'/releases/download/v';fetch('version.json',{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(v){if(!v)return;document.getElementById('ver').textContent=v.version||'1.0.0';if(v.published)document.getElementById('date').textContent=v.published;var m={dw:v.windows,dd:v.deb,dr:v.rpm,da:v.appimage};Object.keys(m).forEach(function(k){var e=document.getElementById(k);if(e&&m[k])e.href=B+v.version+'/'+encodeURIComponent(m[k]);});}).catch(function(){});})();
+</script>
+</body>
+</html>
