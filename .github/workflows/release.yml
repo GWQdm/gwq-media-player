@@ -13,11 +13,27 @@ jobs:
       - name: Fetch installers
         run: |
           mkdir -p out
-          curl -fL --retry 3 -o out/gwq-media-player_1.0.0_amd64.deb "https://aka.doubaocdn.com/s/ZNdFGFlsXs"
-          curl -fL --retry 3 -o out/gwq-media-player-1.0.0-1.x86_64.rpm "https://aka.doubaocdn.com/s/wjytESPCkk"
-          ls -la out
-      - name: Publish release
-        env:
-          GH_TOKEN: ${{ github.token }}
+          curl -sSL --retry 5 --retry-delay 2 -A "Mozilla/5.0" -o out/gwq-media-player_1.0.0_amd64.deb "https://aka.doubaocdn.com/s/ZNdFGFlsXs"
+          curl -sSL --retry 5 --retry-delay 2 -A "Mozilla/5.0" -o out/gwq-media-player-1.0.0-1.x86_64.rpm "https://aka.doubaocdn.com/s/wjytESPCkk"
+          ls -l out
+      - name: Verify
         run: |
-          gh release create v1.0.0 --title "GWQ Media Player 1.0.0" --notes "首个正式版本。支持音频、视频、图片三类本地媒体；曲目表、影片网格、照片画廊三套独立布局；可多层嵌套的自定义分类；NCM 解密导出；八种界面语言；启动时与每 30 分钟自动检查更新。" out/* || gh release upload v1.0.0 out/* --clobber
+          test -s out/gwq-media-player_1.0.0_amd64.deb
+          test -s out/gwq-media-player-1.0.0-1.x86_64.rpm
+      - name: Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v1.0.0
+          name: GWQ Media Player 1.0.0
+          body: |
+            首个正式版本。
+
+            - 音频、视频、图片三类本地媒体统一管理
+            - 曲目表、影片网格、照片画廊三套独立布局
+            - 可多层嵌套的自定义分类树
+            - 最近播放按时间分组，收藏与播放列表
+            - NCM 解密导出，其余加密格式给出明确提示
+            - 八种界面语言，首次启动引导
+            - 启动时与每 30 分钟自动检查更新
+          files: out/*
+          fail_on_unmatched_files: true
