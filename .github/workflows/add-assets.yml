@@ -1,0 +1,37 @@
+name: attach-installers
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/add-assets.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  attach:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Fetch installers from mirror
+        run: |
+          mkdir -p out
+          curl -sSL --retry 5 -A "Mozilla/5.0" -o "out/GWQ.Media.Player_1.0.0_x64-setup.exe" "https://aka.doubaocdn.com/s/b729RrvVHu"
+          curl -sSL --retry 5 -A "Mozilla/5.0" -o "out/gwq-media-player_1.0.0_amd64.deb" "https://aka.doubaocdn.com/s/0zUfaqWPZd"
+          curl -sSL --retry 5 -A "Mozilla/5.0" -o "out/gwq-media-player-1.0.0-1.x86_64.rpm" "https://aka.doubaocdn.com/s/3FSlAbhGb7"
+          ls -l out
+          sha256sum out/*
+
+      - name: Publish to release v1.0.0
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v1.0.0
+          name: GWQ Media Player 1.0.0
+          body: |
+            GWQ Media Player 1.0.0 - Windows x64 / Linux x64
+
+            Windows: GWQ.Media.Player_1.0.0_x64-setup.exe (NSIS installer, desktop + start menu shortcuts)
+            Linux: .deb / .rpm packages
+          overwrite_files: true
+          fail_on_unmatched_files: true
+          files: out/*
